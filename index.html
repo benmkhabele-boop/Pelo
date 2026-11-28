@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14231f">
+  <meta name="description" content="Pelo — your personal executive assistant.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Pelo — Executive Assistant</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Pelo home"><span class="brand-mark">P</span><span>pelo<span class="dot">.</span></span></a>
+    <div class="top-actions">
+      <span class="local-tag"><i></i> Personal workspace</span>
+      <button id="installBtn" class="button ghost small" hidden>Install app</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" id="todayLabel">YOUR DAY, IN VIEW</p>
+        <h1>Good to see you, Ben.</h1>
+        <p class="subhead">You handle the relationships. Pelo keeps the work moving.</p>
+      </div>
+      <div class="welcome-mark" aria-hidden="true">P</div>
+    </section>
+
+    <section class="stats" aria-label="Overview">
+      <article class="stat-card"><span class="stat-label">Open tasks</span><strong id="openCount">0</strong><span class="stat-note">Things still needing you</span></article>
+      <article class="stat-card"><span class="stat-label">Follow-ups due</span><strong id="followCount">0</strong><span class="stat-note">People to reconnect with</span></article>
+      <article class="stat-card"><span class="stat-label">Upcoming meetings</span><strong id="meetingCount">0</strong><span class="stat-note">Next 7 days</span></article>
+    </section>
+
+    <nav class="tabs" aria-label="Workspace sections">
+      <button class="tab active" data-view="today">Today</button>
+      <button class="tab" data-view="tasks">Tasks</button>
+      <button class="tab" data-view="relationships">Relationships</button>
+      <button class="tab" data-view="meetings">Meetings</button>
+      <button class="tab" data-view="settings">Settings</button>
+    </nav>
+
+    <section id="view-today" class="view active">
+      <div class="section-heading"><div><p class="eyebrow">THE CONTROL ROOM</p><h2>Today's focus</h2></div><button class="button primary" data-open="task">＋ Add task</button></div>
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-head"><h3>Priority list</h3><span class="pill" id="todayTaskPill">0 open</span></div>
+          <div id="todayTasks" class="stack empty-state">Nothing on the list yet. Add the first thing you need to move.</div>
+        </article>
+        <article class="panel accountability">
+          <p class="eyebrow">A WORD FROM PELO</p>
+          <h3>Move one thing forward.</h3>
+          <p>Don't turn a manageable task into a whole life referendum. Pick the next useful action and do that.</p>
+          <button class="button light" id="focusBtn">Choose my next action</button>
+          <p class="micro">Pelo challenges the behaviour, never your worth.</p>
+        </article>
+      </div>
+      <div class="section-heading lower"><div><p class="eyebrow">DON'T LET THE THREAD DROP</p><h2>Follow-ups needing attention</h2></div><button class="button secondary" data-open="followup">＋ Add follow-up</button></div>
+      <article class="panel"><div id="todayFollowups" class="stack empty-state">No follow-ups recorded. Add a person or institution you need to reconnect with.</div></article>
+      <div class="section-heading lower"><div><p class="eyebrow">LOOK AHEAD</p><h2>Next meetings</h2></div><button class="button secondary" data-open="meeting">＋ Add meeting</button></div>
+      <article class="panel"><div id="todayMeetings" class="stack empty-state">No meetings recorded for the next seven days.</div></article>
+    </section>
+
+    <section id="view-tasks" class="view">
+      <div class="section-heading"><div><p class="eyebrow">EXECUTION</p><h2>Tasks and commitments</h2></div><button class="button primary" data-open="task">＋ Add task</button></div>
+      <div class="toolbar"><input id="taskSearch" class="search" placeholder="Search tasks…" aria-label="Search tasks"><select id="taskFilter" aria-label="Filter tasks"><option value="open">Open tasks</option><option value="all">All tasks</option><option value="done">Completed</option></select></div>
+      <article class="panel"><div id="allTasks" class="stack empty-state">Your task register is empty.</div></article>
+    </section>
+
+    <section id="view-relationships" class="view">
+      <div class="section-heading"><div><p class="eyebrow">RELATIONSHIP CAPITAL</p><h2>People and follow-ups</h2></div><button class="button primary" data-open="followup">＋ Add follow-up</button></div>
+      <p class="section-intro">Keep the context, the promise and the next contact in one place. This is a private working register on this device.</p>
+      <article class="panel"><div id="allFollowups" class="stack empty-state">No relationships added yet.</div></article>
+    </section>
+
+    <section id="view-meetings" class="view">
+      <div class="section-heading"><div><p class="eyebrow">PREPARE, THEN SHOW UP</p><h2>Meetings</h2></div><button class="button primary" data-open="meeting">＋ Add meeting</button></div>
+      <article class="panel"><div id="allMeetings" class="stack empty-state">No meetings added yet.</div></article>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="section-heading"><div><p class="eyebrow">YOUR CONTROL</p><h2>Settings and data</h2></div></div>
+      <div class="two-col">
+        <article class="panel">
+          <h3>Notifications</h3><p class="muted">Allow Pelo to show notifications when you use the app. Browser notifications and reminders while the app is closed depend on device and browser support; scheduled push reminders are not connected in this release.</p>
+          <button class="button secondary" id="notifyBtn">Enable notifications</button><p class="micro" id="notifyStatus">Notification permission has not been requested.</p>
+        </article>
+        <article class="panel">
+          <h3>Your data belongs to you</h3><p class="muted">This first version stores tasks, follow-ups and meetings in this browser on this device. It does not sync across devices or send data to a server.</p>
+          <div class="button-row"><button class="button secondary" id="exportBtn">Export backup</button><label class="button secondary file-button">Import backup<input type="file" id="importFile" accept="application/json"></label></div>
+          <button class="text-danger" id="clearBtn">Delete all local Pelo data</button>
+        </article>
+      </div>
+      <article class="panel integration-panel">
+        <p class="eyebrow">NEXT INTEGRATIONS</p><h3>Gmail and Google Calendar</h3>
+        <p class="muted">Not connected in this standalone build. The next phase needs Google OAuth credentials, a secure token-handling approach and explicit permissions. Pelo must never send email, change events or RSVP without your approval.</p>
+        <span class="pill">Integration not yet enabled</span>
+      </article>
+      <p class="version">PELO v0.1 · LOCAL-FIRST FOUNDATION</p>
+    </section>
+  </main>
+
+  <dialog id="entryDialog">
+    <form id="entryForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow" id="formEyebrow">NEW ITEM</p><h2 id="formTitle">Add task</h2></div><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div>
+      <div id="formFields"></div>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="cancelDialog">Cancel</button><button type="submit" class="button primary">Save to Pelo</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <footer><span>pelo<span class="dot">.</span></span><span>Relationships first. Administration under control.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
