@@ -40,6 +40,7 @@
       <button class="tab" data-view="tasks">Tasks</button>
       <button class="tab" data-view="relationships">Relationships</button>
       <button class="tab" data-view="meetings">Meetings</button>
+      <button class="tab" data-view="chat">Chat</button>
       <button class="tab" data-view="settings">Settings</button>
     </nav>
 
@@ -79,6 +80,22 @@
     <section id="view-meetings" class="view">
       <div class="section-heading"><div><p class="eyebrow">PREPARE, THEN SHOW UP</p><h2>Meetings</h2></div><button class="button primary" data-open="meeting">＋ Add meeting</button></div>
       <article class="panel"><div id="allMeetings" class="stack empty-state">No meetings added yet.</div></article>
+    </section>
+
+    <section id="view-chat" class="view">
+      <div class="section-heading"><div><p class="eyebrow">YOUR WORKING CONVERSATION</p><h2>Talk to Pelo</h2></div><span class="pill">AI connection pending</span></div>
+      <p class="section-intro">Use this space to brief Pelo. For now, messages are saved only on this device. Secure AI processing and attachment reading are not active yet.</p>
+      <article class="panel chat-panel">
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div class="chat-note"><strong>Pelo</strong><p>Heita, Ben. Your chat space is ready. The secure AI connection is the next step, so I won't pretend I can answer or process documents just yet.</p></div>
+        </div>
+        <form id="chatForm" class="chat-compose">
+          <label class="sr-only" for="chatInput">Message Pelo</label>
+          <textarea id="chatInput" class="field chat-input" rows="2" placeholder="Brief Pelo about something you need to move…" required></textarea>
+          <div class="chat-compose-bottom"><span class="micro">Messages stay on this device for now.</span><button class="button primary" type="submit">Save message</button></div>
+        </form>
+      </article>
+      <p class="micro chat-disclaimer">Attachments are not yet enabled. We'll add document reading for PDFs, Word, Excel and scanned files when the secure processing connection is built.</p>
     </section>
 
     <section id="view-settings" class="view">
