@@ -1,5 +1,5 @@
 const KEY="pelo.v01.data";
-const blank=()=>({tasks:[],followups:[],meetings:[]});
+const blank=()=>({tasks:[],followups:[],meetings:[],chatMessages:[]});
 let data=load();
 let currentType="task";
 let deferredInstall=null;
@@ -25,6 +25,24 @@ function itemHTML(type,x){
  return `<div class="item ${done?"done":""}">${type==="task"?`<input class="check" type="checkbox" data-done="${x.id}" ${done?"checked":""} aria-label="Mark ${esc(x.title)} complete">`:""}<div class="item-main"><p class="item-title">${esc(x.title||x.person)}</p><div class="item-meta">${esc(meta||"No additional details")}</div>${x.notes?`<div class="item-meta">${esc(x.notes)}</div>`:""}</div><div class="item-actions"><button class="icon-btn" data-edit="${type}:${x.id}">Edit</button><button class="icon-btn" data-delete="${type}:${x.id}" aria-label="Delete">×</button></div></div>`;
 }
 function list(el,arr,type,empty){el.innerHTML=arr.length?arr.map(x=>itemHTML(type,x)).join(""):`<div class="empty-state">${empty}</div>`}
+
+function renderChat(){
+ const box=$("#chatMessages");
+ if(!box)return;
+ const messages=data.chatMessages||[];
+ box.innerHTML='<div class="chat-note"><strong>Pelo</strong><p>Heita, Ben. Your chat space is ready. The secure AI connection is the next step, so I won\'t pretend I can answer or process documents just yet.</p></div>'+messages.map(m=>'<div class="chat-user-message">'+esc(m.text)+'</div>').join("");
+ box.scrollTop=box.scrollHeight;
+}
+$("#chatForm")?.addEventListener("submit",e=>{
+ e.preventDefault();
+ const input=$("#chatInput"),value=input.value.trim();
+ if(!value)return;
+ data.chatMessages=data.chatMessages||[];
+ data.chatMessages.push({id:id(),text:value,createdAt:new Date().toISOString()});
+ save();input.value="";
+ toast("Message saved. AI is not connected yet.");
+});
+
 function render(){
  const open=data.tasks.filter(x=>!x.done),due=data.followups.filter(x=>!x.done&&(!x.next||x.next<=today()));
  const soon=data.meetings.filter(x=>x.date>=today()&&x.date<=new Date(Date.now()+7*864e5).toISOString().slice(0,10)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
@@ -38,6 +56,7 @@ function render(){
  list($("#allTasks"),tasks,"task","No tasks match this view.");
  list($("#allFollowups"),data.followups.filter(x=>!x.done),"followup","No relationships added yet.");
  list($("#allMeetings"),[...data.meetings].sort((a,b)=>(a.date||"").localeCompare(b.date||"")),"meeting","No meetings added yet.");
+ renderChat();
  document.querySelectorAll("[data-done]").forEach(el=>el.addEventListener("change",()=>{const t=data.tasks.find(x=>x.id===el.dataset.done);if(t)t.done=el.checked;save()}));
  document.querySelectorAll("[data-delete]").forEach(el=>el.addEventListener("click",()=>{const [type,key]=el.dataset.delete.split(":");if(confirm("Delete this item from Pelo?")){data[type==="task"?"tasks":type==="followup"?"followups":"meetings"]=data[type==="task"?"tasks":type==="followup"?"followups":"meetings"].filter(x=>x.id!==key);save();toast("Item deleted")}}));
  document.querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("click",()=>{const [type,key]=el.dataset.edit.split(":");const bucket=type==="task"?"tasks":type==="followup"?"followups":"meetings";openForm(type,data[bucket].find(x=>x.id===key))}));
