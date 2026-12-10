@@ -7,3 +7,13 @@ run_worker_first = ["/api/*"]
 directory = "."
 binding = "ASSETS"
 not_found_handling = "single-page-application"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+[observability.traces]
+enabled = true
