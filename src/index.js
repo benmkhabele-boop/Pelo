@@ -2,7 +2,6 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Confirm that the Worker and its static assets are available.
     if (url.pathname === "/api/health") {
       return Response.json({
         ok: true,
@@ -11,7 +10,6 @@ export default {
       });
     }
 
-    // Keep the AI key on the server. The browser only talks to this route.
     if (url.pathname === "/api/chat") {
       if (request.method !== "POST") {
         return Response.json({ error: "Method not allowed." }, { status: 405 });
@@ -64,6 +62,15 @@ export default {
         const result = await aiResponse.json();
 
         if (!aiResponse.ok) {
+          console.error("OpenAI API request failed", {
+            status: aiResponse.status,
+            type: result.error?.type,
+            code: result.error?.code,
+            param: result.error?.param,
+            message: typeof result.error?.message === "string"
+              ? result.error.message.slice(0, 300)
+              : undefined
+          });
           return Response.json({
             error: "The AI service could not complete that request. Please try again."
           }, { status: 502 });
@@ -78,16 +85,20 @@ export default {
           .trim();
 
         if (!reply) {
+          console.error("OpenAI API returned no output text", { responseId: result.id });
           return Response.json({ error: "Pelo received an empty response. Please try again." }, { status: 502 });
         }
 
         return Response.json({ reply });
-      } catch {
+      } catch (error) {
+        console.error("Pelo AI request threw an exception", {
+          name: error?.name,
+          message: typeof error?.message === "string" ? error.message.slice(0, 300) : undefined
+        });
         return Response.json({ error: "Pelo could not reach the AI service. Please try again." }, { status: 502 });
       }
     }
 
-    // Serve the existing static Pelo app from the Workers Assets binding.
     return env.ASSETS.fetch(request);
   }
 };
