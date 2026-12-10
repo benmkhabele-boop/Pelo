@@ -30,17 +30,30 @@ function renderChat(){
  const box=$("#chatMessages");
  if(!box)return;
  const messages=data.chatMessages||[];
- box.innerHTML='<div class="chat-note"><strong>Pelo</strong><p>Heita, Ben. Your chat space is ready. The secure AI connection is the next step, so I won\'t pretend I can answer or process documents just yet.</p></div>'+messages.map(m=>'<div class="chat-user-message">'+esc(m.text)+'</div>').join("");
+ box.innerHTML='<div class="chat-note"><strong>Pelo</strong><p>Heita, Ben. Your chat space is ready. Send me a message and I’ll help you move the work forward.</p></div>'+messages.map(m=>'<div class="chat-user-message '+(m.role==="assistant"?"chat-assistant-message":"")+'"><strong>'+(m.role==="assistant"?"Pelo":"You")+'</strong><div>'+esc(m.text)+'</div></div>').join("");
  box.scrollTop=box.scrollHeight;
 }
-$("#chatForm")?.addEventListener("submit",e=>{
+$("#chatForm")?.addEventListener("submit",async e=>{
  e.preventDefault();
  const input=$("#chatInput"),value=input.value.trim();
  if(!value)return;
  data.chatMessages=data.chatMessages||[];
- data.chatMessages.push({id:id(),text:value,createdAt:new Date().toISOString()});
+ data.chatMessages.push({id:id(),role:"user",text:value,createdAt:new Date().toISOString()});
  save();input.value="";
- toast("Message saved. AI is not connected yet.");
+ const sendButton=$("#chatForm").querySelector('button[type="submit"]');
+ if(sendButton){sendButton.disabled=true;sendButton.textContent="Pelo is thinking…";}
+ try{
+  const history=data.chatMessages.slice(-12).map(m=>({role:m.role==="assistant"?"assistant":"user",content:m.text}));
+  const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Pelo couldn't reply. Please try again.");
+  data.chatMessages.push({id:id(),role:"assistant",text:result.reply,createdAt:new Date().toISOString()});
+  save();
+ }catch(error){
+  toast(error.message||"Pelo couldn't connect. Please try again.");
+ }finally{
+  if(sendButton){sendButton.disabled=false;sendButton.textContent="Send message";}
+ }
 });
 
 function render(){
