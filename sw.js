@@ -1,4 +1,4 @@
-const CACHE="pelo-static-v3";
+const CACHE="pelo-static-v4";
 const ASSETS=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
@@ -19,6 +19,12 @@ self.addEventListener("activate",event=>{
 
 self.addEventListener("fetch",event=>{
   if(event.request.method!=="GET")return;
+
+  const requestUrl=new URL(event.request.url);
+  // API responses must always reach the Worker and must never enter the
+  // static application cache (especially health checks and future GET APIs).
+  if(requestUrl.origin!==self.location.origin||requestUrl.pathname.startsWith("/api/"))return;
+
   event.respondWith(
     caches.open(CACHE).then(async cache=>{
       const cached=await cache.match(event.request);
