@@ -1,3 +1,5 @@
+const DEFAULT_MODEL = "gpt-6-luna";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -6,7 +8,8 @@ export default {
       return Response.json({
         ok: true,
         service: "Pelo",
-        aiConfigured: Boolean(env.OPENAI_API_KEY)
+        aiConfigured: Boolean(env.OPENAI_API_KEY?.trim()),
+        model: env.OPENAI_MODEL || DEFAULT_MODEL
       });
     }
 
@@ -15,8 +18,12 @@ export default {
         return Response.json({ error: "Method not allowed." }, { status: 405 });
       }
 
-      if (!env.OPENAI_API_KEY) {
-        return Response.json({ error: "Pelo's AI key is not configured yet." }, { status: 503 });
+      const apiKey = env.OPENAI_API_KEY?.trim();
+      if (!apiKey) {
+        console.error("Pelo is missing the OPENAI_API_KEY Worker secret.");
+        return Response.json({
+          error: "Pelo's AI connection is not configured. Check the OPENAI_API_KEY secret on the active Cloudflare Worker environment."
+        }, { status: 503 });
       }
 
       let body;
@@ -44,15 +51,17 @@ export default {
         return Response.json({ error: "Please enter a message first." }, { status: 400 });
       }
 
+      const model = env.OPENAI_MODEL || DEFAULT_MODEL;
+
       try {
         const aiResponse = await fetch("https://api.openai.com/v1/responses", {
           method: "POST",
           headers: {
-            "Authorization": `Bearer ${env.OPENAI_API_KEY}`,
+            "Authorization": `Bearer ${apiKey}`,
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            model: "gpt-6-luna",
+            model,
             instructions: "You are Pelo, Ben's practical executive assistant. Be clear, thoughtful, direct and useful. Help organise work and move commitments forward. Never claim to have sent emails, changed calendars, or completed actions unless a connected tool has actually done so. Ask one focused question at a time when clarification is needed.",
             input: messages,
             max_output_tokens: 500
@@ -62,34 +71,44 @@ export default {
         const result = await aiResponse.json();
 
         if (!aiResponse.ok) {
+          const providerError = result.error || {};
           console.error("OpenAI API request failed", {
             status: aiResponse.status,
-            type: result.error?.type,
-            code: result.error?.code,
-            param: result.error?.param,
-            message: typeof result.error?.message === "string"
-              ? result.error.message.slice(0, 300)
+            model,
+            type: providerError.type,
+            code: providerError.code,
+            param: providerError.param,
+            message: typeof providerError.message === "string"
+              ? providerError.message.slice(0, 300)
               : undefined
           });
+
           return Response.json({
-            error: "The AI service could not complete that request. Please try again."
+            error: "The AI provider rejected the request. Check the Worker logs for the provider status and error code.",
+            providerStatus: aiResponse.status,
+            providerCode: providerError.code || providerError.type || "unknown"
           }, { status: 502 });
         }
 
-        const reply = (result.output || [])
-          .filter((item) => item.type === "message")
-          .flatMap((item) => item.content || [])
-          .filter((item) => item.type === "output_text")
-          .map((item) => item.text)
-          .join("\n")
-          .trim();
+        const reply = (
+          result.output_text ||
+          (result.output || [])
+            .filter((item) => item.type === "message")
+            .flatMap((item) => item.content || [])
+            .filter((item) => item.type === "output_text")
+            .map((item) => item.text)
+            .join("\n")
+        ).trim();
 
         if (!reply) {
-          console.error("OpenAI API returned no output text", { responseId: result.id });
+          console.error("OpenAI API returned no output text", {
+            responseId: result.id,
+            model
+          });
           return Response.json({ error: "Pelo received an empty response. Please try again." }, { status: 502 });
         }
 
-        return Response.json({ reply });
+        return Response.json({ reply, model });
       } catch (error) {
         console.error("Pelo AI request threw an exception", {
           name: error?.name,
