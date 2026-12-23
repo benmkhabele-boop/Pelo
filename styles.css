@@ -305,3 +305,5 @@ body{background:#f4f3ed}
  .area-section-head h3{font-size:15px}
  .area-section-head .button{font-size:10px;padding:9px 10px}
 }
+
+.responsibility-grid[hidden],.responsibility-note[hidden]{display:none!important}
