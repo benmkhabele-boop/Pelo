@@ -5,6 +5,9 @@ let currentType="task";
 let currentArea="";
 const AREAS=["Gauteng Civil Society Forum","Gauteng AIDS Council","African Youth Development Fund","Motlapele International","Personal"];
 const AREA_DESCRIPTIONS={"Gauteng Civil Society Forum":"Governance, sector coordination, engagements and institutional follow-through.","Gauteng AIDS Council":"Youth sector priorities, HAST coordination, plans and accountability.","African Youth Development Fund":"Board administration, minutes, governance records and decisions.","Motlapele International":"Procurement opportunities, business development and commercial activity.","Personal":"Your own priorities, family commitments, ideas and things that matter to you."};
+const AREA_ALIASES={"CSF":"Gauteng Civil Society Forum","Gauteng CSF":"Gauteng Civil Society Forum","GAC":"Gauteng AIDS Council","AYDF":"African Youth Development Fund","MI":"Motlapele International","Motlapele":"Motlapele International"};
+function canonicalArea(value){return AREA_ALIASES[value]||value||"";}
+[...data.tasks,...data.followups,...data.meetings].forEach(record=>{if(record.area)record.area=canonicalArea(record.area)});
 let deferredInstall=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -74,9 +77,9 @@ function render(){
  list($("#allMeetings"),[...data.meetings].sort((a,b)=>(a.date||"").localeCompare(b.date||"")),"meeting","No meetings added yet.");
  renderChat();
   if(currentArea){
-   const areaTasks=data.tasks.filter(x=>x.area===currentArea);
-   const areaFollows=data.followups.filter(x=>x.area===currentArea);
-   const areaMeetings=data.meetings.filter(x=>x.area===currentArea).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+   const areaTasks=data.tasks.filter(x=>canonicalArea(x.area)===currentArea);
+   const areaFollows=data.followups.filter(x=>canonicalArea(x.area)===currentArea);
+   const areaMeetings=data.meetings.filter(x=>canonicalArea(x.area)===currentArea).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
    $("#areaTaskCount").textContent=areaTasks.filter(x=>!x.done).length;
    $("#areaFollowCount").textContent=areaFollows.filter(x=>!x.done).length;
    $("#areaMeetingCount").textContent=areaMeetings.filter(x=>x.date>=today()).length;
