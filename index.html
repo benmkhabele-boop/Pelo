@@ -82,12 +82,28 @@
         <div class="section-heading"><div><p class="eyebrow">YOUR WORLD, ORGANISED</p><h2>Responsibilities</h2></div></div>
         <p class="section-intro">Different institutions, different obligations. One calm workspace. These are your working spaces; we can connect their documents, people, meetings and commitments as those integrations are built.</p>
         <div class="responsibility-grid">
-          <article class="responsibility-card"><span class="responsibility-mark">CSF</span><div><span class="eyebrow">CIVIL SOCIETY</span><h3>Gauteng Civil Society Forum</h3><p>Governance, sector coordination, engagements and institutional follow-through.</p></div><span class="space-label">Working space</span></article>
-          <article class="responsibility-card"><span class="responsibility-mark">GAC</span><div><span class="eyebrow">YOUTH SECTOR</span><h3>Gauteng AIDS Council</h3><p>Youth sector priorities, HAST coordination, plans and accountability.</p></div><span class="space-label">Working space</span></article>
-          <article class="responsibility-card"><span class="responsibility-mark">AYDF</span><div><span class="eyebrow">GOVERNANCE</span><h3>African Youth Development Fund</h3><p>Board administration, minutes, governance records and decisions.</p></div><span class="space-label">Working space</span></article>
-          <article class="responsibility-card"><span class="responsibility-mark">MI</span><div><span class="eyebrow">ENTERPRISE</span><h3>Motlapele International</h3><p>Procurement opportunities, business development and commercial activity.</p></div><span class="space-label">Working space</span></article>
-          <article class="responsibility-card personal-space"><span class="responsibility-mark">P</span><div><span class="eyebrow">LIFE OUTSIDE THE WORK</span><h3>Personal</h3><p>Your own priorities, family commitments, ideas and things that matter to you.</p></div><span class="space-label">Private space</span></article>
+          <article class="responsibility-card" data-area-open="Gauteng Civil Society Forum" tabindex="0" role="button" aria-label="Open Gauteng Civil Society Forum workspace"><span class="responsibility-mark">CSF</span><div><span class="eyebrow">CIVIL SOCIETY</span><h3>Gauteng Civil Society Forum</h3><p>Governance, sector coordination, engagements and institutional follow-through.</p></div><span class="space-label">Working space</span></article>
+          <article class="responsibility-card" data-area-open="Gauteng AIDS Council" tabindex="0" role="button" aria-label="Open Gauteng AIDS Council workspace"><span class="responsibility-mark">GAC</span><div><span class="eyebrow">YOUTH SECTOR</span><h3>Gauteng AIDS Council</h3><p>Youth sector priorities, HAST coordination, plans and accountability.</p></div><span class="space-label">Working space</span></article>
+          <article class="responsibility-card" data-area-open="African Youth Development Fund" tabindex="0" role="button" aria-label="Open African Youth Development Fund workspace"><span class="responsibility-mark">AYDF</span><div><span class="eyebrow">GOVERNANCE</span><h3>African Youth Development Fund</h3><p>Board administration, minutes, governance records and decisions.</p></div><span class="space-label">Working space</span></article>
+          <article class="responsibility-card" data-area-open="Motlapele International" tabindex="0" role="button" aria-label="Open Motlapele International workspace"><span class="responsibility-mark">MI</span><div><span class="eyebrow">ENTERPRISE</span><h3>Motlapele International</h3><p>Procurement opportunities, business development and commercial activity.</p></div><span class="space-label">Working space</span></article>
+          <article class="responsibility-card personal-space" data-area-open="Personal" tabindex="0" role="button" aria-label="Open Personal workspace"><span class="responsibility-mark">P</span><div><span class="eyebrow">LIFE OUTSIDE THE WORK</span><h3>Personal</h3><p>Your own priorities, family commitments, ideas and things that matter to you.</p></div><span class="space-label">Private space</span></article>
         </div>
+        <section id="areaDetail" class="area-detail" hidden>
+          <button class="text-link area-back" type="button" id="areaBack">← All responsibilities</button>
+          <div class="area-heading"><div><p class="eyebrow" id="areaEyebrow">YOUR WORKSPACE</p><h2 id="areaTitle">Workspace</h2><p class="section-intro" id="areaDescription"></p></div><span class="area-private-label">Your workspace</span></div>
+          <div class="area-stats">
+            <article class="area-stat"><strong id="areaTaskCount">0</strong><span>Open commitments</span></article>
+            <article class="area-stat"><strong id="areaFollowCount">0</strong><span>Follow-ups</span></article>
+            <article class="area-stat"><strong id="areaMeetingCount">0</strong><span>Upcoming meetings</span></article>
+          </div>
+          <div class="area-section-head"><div><p class="eyebrow">WHAT NEEDS MOVING</p><h3>Commitments</h3></div><button class="button secondary" type="button" data-area-add="task">＋ Add commitment</button></div>
+          <article class="panel"><div id="areaTasks" class="stack empty-state"></div></article>
+          <div class="area-section-head"><div><p class="eyebrow">PEOPLE AND PROMISES</p><h3>Follow-ups</h3></div><button class="button secondary" type="button" data-area-add="followup">＋ Add follow-up</button></div>
+          <article class="panel"><div id="areaFollowups" class="stack empty-state"></div></article>
+          <div class="area-section-head"><div><p class="eyebrow">PLAN AHEAD</p><h3>Meetings</h3></div><button class="button secondary" type="button" data-area-add="meeting">＋ Add meeting</button></div>
+          <article class="panel"><div id="areaMeetings" class="stack empty-state"></div></article>
+          <p class="micro responsibility-note">This workspace currently uses records you enter into Pelo on this device. External documents, email and calendars are not connected.</p>
+        </section>
         <p class="micro responsibility-note">These are organisational workspaces, not connected data sources yet. Pelo will not imply that it has read or synchronised institutional records until you authorise and connect them.</p>
       </section>
 
