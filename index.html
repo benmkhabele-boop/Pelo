@@ -4,131 +4,159 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#102f28">
-  <meta name="description" content="Pelo — your personal executive assistant.">
+  <meta name="description" content="Pelo — the heart of your work. Your personal AI executive assistant.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <title>Pelo — Executive Assistant</title>
+  <title>Pelo — The Heart of Your Work</title>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Pelo home"><span class="brand-mark">P</span><span>pelo<span class="dot">.</span></span></a>
     <div class="top-actions">
-      <span class="local-tag"><i></i> Personal workspace</span>
+      <span class="local-tag"><i></i> Your private workspace</span>
       <button id="installBtn" class="button ghost small" hidden>Install app</button>
     </div>
   </header>
 
-  <main class="shell">
-    <section class="welcome">
-      <div>
-        <p class="eyebrow" id="todayLabel">YOUR DAY, IN VIEW</p>
-        <h1>Good to see you, Ben.</h1>
-        <p class="subhead">You handle the relationships. Pelo keeps the work moving.</p>
+  <div class="workspace-layout">
+    <aside class="workspace-rail" aria-label="Main navigation">
+      <div class="rail-intro"><span class="eyebrow">YOUR WORKSPACE</span><p>One place.<br><strong>Everything in view.</strong></p></div>
+      <nav class="tabs" aria-label="Workspace sections">
+        <button class="tab active" data-view="today"><span class="nav-symbol">⌂</span><span><strong>Command centre</strong><small>Your day at a glance</small></span></button>
+        <button class="tab" data-view="responsibilities"><span class="nav-symbol">▦</span><span><strong>Responsibilities</strong><small>Your different worlds</small></span></button>
+        <button class="tab" data-view="tasks"><span class="nav-symbol">✓</span><span><strong>Commitments</strong><small>Tasks and next actions</small></span></button>
+        <button class="tab" data-view="relationships"><span class="nav-symbol">◎</span><span><strong>Relationships</strong><small>People and follow-through</small></span></button>
+        <button class="tab" data-view="meetings"><span class="nav-symbol">▤</span><span><strong>Meetings</strong><small>Prepare and follow up</small></span></button>
+        <button class="tab" data-view="chat"><span class="nav-symbol">✳</span><span><strong>Your assistant</strong><small>Talk to Pelo</small></span></button>
+      </nav>
+      <div class="rail-bottom">
+        <div class="rail-presence"><span class="presence-dot"></span><div><strong>Pelo is here</strong><small>Ready when you are</small></div></div>
+        <button class="tab settings-tab" data-view="settings"><span class="nav-symbol">⚙</span><span><strong>Connections & control</strong><small>Privacy, data and settings</small></span></button>
+        <p class="rail-motto">“I’ll help you carry the work, not the weight alone.”</p>
       </div>
-      <div class="welcome-mark" aria-hidden="true">P</div>
-    </section>
+    </aside>
 
-    <section class="stats" aria-label="Overview">
-      <article class="stat-card"><span class="stat-label">Open tasks</span><strong id="openCount">0</strong><span class="stat-note">Things still needing you</span></article>
-      <article class="stat-card"><span class="stat-label">Follow-ups due</span><strong id="followCount">0</strong><span class="stat-note">People to reconnect with</span></article>
-      <article class="stat-card"><span class="stat-label">Upcoming meetings</span><strong id="meetingCount">0</strong><span class="stat-note">Next 7 days</span></article>
-    </section>
-
-    <nav class="tabs" aria-label="Workspace sections">
-      <button class="tab active" data-view="today">Today</button>
-      <button class="tab" data-view="tasks">Tasks</button>
-      <button class="tab" data-view="relationships">Relationships</button>
-      <button class="tab" data-view="meetings">Meetings</button>
-      <button class="tab" data-view="chat">Chat</button>
-      <button class="tab" data-view="settings">Settings</button>
-    </nav>
-
-    <section id="view-today" class="view active">
-      <div class="section-heading"><div><p class="eyebrow">THE CONTROL ROOM</p><h2>Today's focus</h2></div><button class="button primary" data-open="task">＋ Add task</button></div>
-      <div class="two-col">
-        <article class="panel">
-          <div class="panel-head"><h3>Priority list</h3><span class="pill" id="todayTaskPill">0 open</span></div>
-          <div id="todayTasks" class="stack empty-state">Nothing on the list yet. Add the first thing you need to move.</div>
-        </article>
-        <article class="panel accountability">
-          <p class="eyebrow">A WORD FROM PELO</p>
-          <h3>Move one thing forward.</h3>
-          <p>Don't turn a manageable task into a whole life referendum. Pick the next useful action and do that.</p>
-          <button class="button light" id="focusBtn">Choose my next action</button>
-          <p class="micro">Pelo challenges the behaviour, never your worth.</p>
-        </article>
-      </div>
-      <div class="section-heading lower"><div><p class="eyebrow">DON'T LET THE THREAD DROP</p><h2>Follow-ups needing attention</h2></div><button class="button secondary" data-open="followup">＋ Add follow-up</button></div>
-      <article class="panel"><div id="todayFollowups" class="stack empty-state">No follow-ups recorded. Add a person or institution you need to reconnect with.</div></article>
-      <div class="section-heading lower"><div><p class="eyebrow">LOOK AHEAD</p><h2>Next meetings</h2></div><button class="button secondary" data-open="meeting">＋ Add meeting</button></div>
-      <article class="panel"><div id="todayMeetings" class="stack empty-state">No meetings recorded for the next seven days.</div></article>
-    </section>
-
-    <section id="view-tasks" class="view">
-      <div class="section-heading"><div><p class="eyebrow">EXECUTION</p><h2>Tasks and commitments</h2></div><button class="button primary" data-open="task">＋ Add task</button></div>
-      <div class="toolbar"><input id="taskSearch" class="search" placeholder="Search tasks…" aria-label="Search tasks"><select id="taskFilter" aria-label="Filter tasks"><option value="open">Open tasks</option><option value="all">All tasks</option><option value="done">Completed</option></select></div>
-      <article class="panel"><div id="allTasks" class="stack empty-state">Your task register is empty.</div></article>
-    </section>
-
-    <section id="view-relationships" class="view">
-      <div class="section-heading"><div><p class="eyebrow">RELATIONSHIP CAPITAL</p><h2>People and follow-ups</h2></div><button class="button primary" data-open="followup">＋ Add follow-up</button></div>
-      <p class="section-intro">Keep the context, the promise and the next contact in one place. This is a private working register on this device.</p>
-      <article class="panel"><div id="allFollowups" class="stack empty-state">No relationships added yet.</div></article>
-    </section>
-
-    <section id="view-meetings" class="view">
-      <div class="section-heading"><div><p class="eyebrow">PREPARE, THEN SHOW UP</p><h2>Meetings</h2></div><button class="button primary" data-open="meeting">＋ Add meeting</button></div>
-      <article class="panel"><div id="allMeetings" class="stack empty-state">No meetings added yet.</div></article>
-    </section>
-
-    <section id="view-chat" class="view">
-      <div class="section-heading"><div><p class="eyebrow">YOUR WORKING CONVERSATION</p><h2>Talk to Pelo</h2></div><span class="pill">AI chat connection</span></div>
-      <p class="section-intro">Use this space to brief Pelo. Messages are saved on this device, and chat replies are processed securely through Pelo’s server.</p>
-      <article class="panel chat-panel">
-        <div id="chatMessages" class="chat-messages" aria-live="polite">
-          <div class="chat-note"><strong>Pelo</strong><p>Heita, Ben. Your chat space is ready. I’m here. Tell me what you need to think through, organise or get moving.</p></div>
+    <main class="shell">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow" id="todayLabel">YOUR DAY, IN VIEW</p>
+          <h1>Good to see you, Ben.</h1>
+          <p class="subhead">You lead the relationships and make the decisions. Pelo helps keep every moving part in view.</p>
+          <div class="welcome-actions"><button class="button light" data-view-jump="chat">Talk to Pelo <span aria-hidden="true">↗</span></button><span class="welcome-note">A clear head starts with a clear view.</span></div>
         </div>
-        <form id="chatForm" class="chat-compose">
-          <label class="sr-only" for="chatInput">Message Pelo</label>
-          <textarea id="chatInput" class="field chat-input" rows="2" placeholder="Brief Pelo about something you need to move…" required></textarea>
-          <div class="chat-compose-bottom"><span class="micro">Your chat history is stored on this device.</span><button class="button primary" type="submit">Send to Pelo</button></div>
-        </form>
-      </article>
-      <p class="micro chat-disclaimer">Attachments are not yet enabled. We'll add document reading for PDFs, Word, Excel and scanned files when the secure processing connection is built.</p>
-    </section>
+        <div class="welcome-mark" aria-hidden="true">P</div>
+      </section>
 
-    <section id="view-settings" class="view">
-      <div class="section-heading"><div><p class="eyebrow">YOUR CONTROL</p><h2>Settings and data</h2></div></div>
-      <div class="two-col">
-        <article class="panel">
-          <h3>Notifications</h3><p class="muted">Allow Pelo to show notifications when you use the app. Browser notifications and reminders while the app is closed depend on device and browser support; scheduled push reminders are not connected in this release.</p>
-          <button class="button secondary" id="notifyBtn">Enable notifications</button><p class="micro" id="notifyStatus">Notification permission has not been requested.</p>
+      <section class="stats" aria-label="Your workload at a glance">
+        <article class="stat-card"><span class="stat-label">Open commitments</span><strong id="openCount">0</strong><span class="stat-note">Still needing action</span></article>
+        <article class="stat-card"><span class="stat-label">Follow-ups due</span><strong id="followCount">0</strong><span class="stat-note">People waiting on you</span></article>
+        <article class="stat-card"><span class="stat-label">Upcoming meetings</span><strong id="meetingCount">0</strong><span class="stat-note">Next seven days</span></article>
+      </section>
+
+      <section id="view-today" class="view active">
+        <div class="section-heading"><div><p class="eyebrow">COMMAND CENTRE</p><h2>What needs your attention?</h2><p class="section-intro">A working view of the things that need a decision, a conversation or a next step.</p></div><button class="button primary" data-open="task">＋ Add commitment</button></div>
+        <div class="dashboard-grid">
+          <article class="panel priority-panel">
+            <div class="panel-head"><div><p class="eyebrow">DO THE NEXT RIGHT THING</p><h3>Your priority list</h3></div><span class="pill" id="todayTaskPill">0 open</span></div>
+            <div id="todayTasks" class="stack empty-state">Nothing on the list yet. Add the first thing you need to move.</div>
+            <button class="text-link" data-view-jump="tasks">See all commitments <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="panel accountability">
+            <p class="eyebrow">A WORD FROM PELO</p>
+            <h3>Progress over pressure.</h3>
+            <p>You don't have to solve every problem today. Identify the next useful move, give it your attention and keep going.</p>
+            <button class="button light" id="focusBtn">Help me choose</button>
+            <p class="micro">Pelo challenges the behaviour, never your worth.</p>
+          </article>
+        </div>
+
+        <div class="section-heading lower"><div><p class="eyebrow">KEEP THE HUMAN THREAD</p><h2>People and promises</h2></div><button class="button secondary" data-open="followup">＋ Add follow-up</button></div>
+        <article class="panel"><div id="todayFollowups" class="stack empty-state">No follow-ups recorded. Add a person or institution you need to reconnect with.</div><button class="text-link" data-view-jump="relationships">Open relationship register <span aria-hidden="true">→</span></button></article>
+
+        <div class="section-heading lower"><div><p class="eyebrow">LOOK AHEAD</p><h2>What's coming up</h2></div><button class="button secondary" data-open="meeting">＋ Add meeting</button></div>
+        <article class="panel"><div id="todayMeetings" class="stack empty-state">No meetings recorded for the next seven days.</div><button class="text-link" data-view-jump="meetings">Open meeting schedule <span aria-hidden="true">→</span></button></article>
+      </section>
+
+      <section id="view-responsibilities" class="view">
+        <div class="section-heading"><div><p class="eyebrow">YOUR WORLD, ORGANISED</p><h2>Responsibilities</h2></div></div>
+        <p class="section-intro">Different institutions, different obligations. One calm workspace. These are your working spaces; we can connect their documents, people, meetings and commitments as those integrations are built.</p>
+        <div class="responsibility-grid">
+          <article class="responsibility-card"><span class="responsibility-mark">CSF</span><div><span class="eyebrow">CIVIL SOCIETY</span><h3>Gauteng Civil Society Forum</h3><p>Governance, sector coordination, engagements and institutional follow-through.</p></div><span class="space-label">Working space</span></article>
+          <article class="responsibility-card"><span class="responsibility-mark">GAC</span><div><span class="eyebrow">YOUTH SECTOR</span><h3>Gauteng AIDS Council</h3><p>Youth sector priorities, HAST coordination, plans and accountability.</p></div><span class="space-label">Working space</span></article>
+          <article class="responsibility-card"><span class="responsibility-mark">AYDF</span><div><span class="eyebrow">GOVERNANCE</span><h3>African Youth Development Fund</h3><p>Board administration, minutes, governance records and decisions.</p></div><span class="space-label">Working space</span></article>
+          <article class="responsibility-card"><span class="responsibility-mark">MI</span><div><span class="eyebrow">ENTERPRISE</span><h3>Motlapele International</h3><p>Procurement opportunities, business development and commercial activity.</p></div><span class="space-label">Working space</span></article>
+          <article class="responsibility-card personal-space"><span class="responsibility-mark">P</span><div><span class="eyebrow">LIFE OUTSIDE THE WORK</span><h3>Personal</h3><p>Your own priorities, family commitments, ideas and things that matter to you.</p></div><span class="space-label">Private space</span></article>
+        </div>
+        <p class="micro responsibility-note">These are organisational workspaces, not connected data sources yet. Pelo will not imply that it has read or synchronised institutional records until you authorise and connect them.</p>
+      </section>
+
+      <section id="view-tasks" class="view">
+        <div class="section-heading"><div><p class="eyebrow">EXECUTION</p><h2>Commitments and next actions</h2></div><button class="button primary" data-open="task">＋ Add commitment</button></div>
+        <p class="section-intro">Keep the action, owner, deadline and context together. Start with the next step, not the entire mountain.</p>
+        <div class="toolbar"><input id="taskSearch" class="search" placeholder="Search commitments…" aria-label="Search commitments"><select id="taskFilter" aria-label="Filter commitments"><option value="open">Open commitments</option><option value="all">All commitments</option><option value="done">Completed</option></select></div>
+        <article class="panel"><div id="allTasks" class="stack empty-state">Your commitment register is empty.</div></article>
+      </section>
+
+      <section id="view-relationships" class="view">
+        <div class="section-heading"><div><p class="eyebrow">RELATIONSHIP CAPITAL</p><h2>People and follow-through</h2></div><button class="button primary" data-open="followup">＋ Add follow-up</button></div>
+        <p class="section-intro">Remember the person, the context, the promise and the next contact. Good administration protects good relationships.</p>
+        <article class="panel"><div id="allFollowups" class="stack empty-state">No relationships added yet.</div></article>
+      </section>
+
+      <section id="view-meetings" class="view">
+        <div class="section-heading"><div><p class="eyebrow">PREPARE, THEN SHOW UP</p><h2>Meetings and engagements</h2></div><button class="button primary" data-open="meeting">＋ Add meeting</button></div>
+        <p class="section-intro">A place to keep the meeting, preparation notes and the work that follows. Calendar connection will come after you approve it.</p>
+        <article class="panel"><div id="allMeetings" class="stack empty-state">No meetings added yet.</div></article>
+      </section>
+
+      <section id="view-chat" class="view">
+        <div class="section-heading"><div><p class="eyebrow">YOUR EXECUTIVE ASSISTANT</p><h2>Talk to Pelo</h2></div><span class="pill">Chat connection</span></div>
+        <p class="section-intro">Think aloud, give an instruction, prepare for a difficult conversation or ask Pelo to help you decide what deserves attention.</p>
+        <article class="panel chat-panel">
+          <div class="assistant-presence"><span class="assistant-orb">P</span><div><strong>Pelo</strong><small>Here to help you move the work forward</small></div><span class="presence-status"><i></i> Available in chat</span></div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite">
+            <div class="chat-note"><strong>Pelo</strong><p>Heita, Ben. I'm here. Tell me what you're carrying, what needs a decision or what you want me to move forward.</p></div>
+          </div>
+          <form id="chatForm" class="chat-compose">
+            <label class="sr-only" for="chatInput">Message Pelo</label>
+            <textarea id="chatInput" class="field chat-input" rows="2" placeholder="Tell Pelo what you need…" required></textarea>
+            <div class="chat-compose-bottom"><span class="micro">Chat history is stored on this device.</span><button class="button primary" type="submit">Send to Pelo</button></div>
+          </form>
         </article>
-        <article class="panel">
-          <h3>Your data belongs to you</h3><p class="muted">This first version stores tasks, follow-ups and meetings in this browser on this device. It does not sync across devices or send data to a server.</p>
-          <div class="button-row"><button class="button secondary" id="exportBtn">Export backup</button><label class="button secondary file-button">Import backup<input type="file" id="importFile" accept="application/json"></label></div>
-          <button class="text-danger" id="clearBtn">Delete all local Pelo data</button>
-        </article>
-      </div>
-      <article class="panel integration-panel">
-        <p class="eyebrow">NEXT INTEGRATIONS</p><h3>Gmail and Google Calendar</h3>
-        <p class="muted">Not connected in this standalone build. The next phase needs Google OAuth credentials, a secure token-handling approach and explicit permissions. Pelo must never send email, change events or RSVP without your approval.</p>
-        <span class="pill">Integration not yet enabled</span>
-      </article>
-      <p class="version">PELO v0.1 · LOCAL-FIRST FOUNDATION</p>
-    </section>
-  </main>
+        <p class="micro chat-disclaimer">Voice calls, push notifications and spoken instructions are part of the planned next phase; they are not active in this release.</p>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="section-heading"><div><p class="eyebrow">YOUR CONTROL</p><h2>Connections, privacy and data</h2></div></div>
+        <div class="two-col">
+          <article class="panel"><h3>Notifications</h3><p class="muted">You can grant browser notification permission here. Remote push notifications and incoming voice-call alerts need a push service, app subscription and server-side delivery, which are not connected yet.</p><button class="button secondary" id="notifyBtn">Enable notifications</button><p class="micro" id="notifyStatus">Notification permission has not been requested.</p></article>
+          <article class="panel"><h3>Your data belongs to you</h3><p class="muted">This version stores tasks, follow-ups, meetings and chat history in this browser on this device. It does not yet sync across devices.</p><div class="button-row"><button class="button secondary" id="exportBtn">Export backup</button><label class="button secondary file-button">Import backup<input type="file" id="importFile" accept="application/json"></label></div><button class="text-danger" id="clearBtn">Delete all local Pelo data</button></article>
+        </div>
+        <article class="panel integration-panel"><p class="eyebrow">CONNECTED INTELLIGENCE</p><h3>AI providers, Gmail and Calendar</h3><p class="muted">These connections will be introduced with separate permissions. Pelo should remain provider-independent, and must ask before sending email, changing events, sharing information or making commitments on your behalf.</p><span class="pill">Connections not yet enabled</span></article>
+        <article class="panel integration-panel"><p class="eyebrow">PELO'S OPERATING PRINCIPLE</p><h3>One assistant. Your rules.</h3><p class="muted">Pelo coordinates tools and AI providers, but you remain in control of permissions, personal information and consequential actions. Marketplace skills will expose selected capabilities, not the whole product.</p></article>
+        <p class="version">PELO · THE HEART OF YOUR WORK · LOCAL-FIRST FOUNDATION</p>
+      </section>
+    </main>
+  </div>
 
   <dialog id="entryDialog">
     <form id="entryForm" method="dialog">
-      <div class="dialog-head"><div><p class="eyebrow" id="formEyebrow">NEW ITEM</p><h2 id="formTitle">Add task</h2></div><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow" id="formEyebrow">NEW ITEM</p><h2 id="formTitle">Add commitment</h2></div><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div>
       <div id="formFields"></div>
       <div class="dialog-actions"><button type="button" class="button secondary" id="cancelDialog">Cancel</button><button type="submit" class="button primary">Save to Pelo</button></div>
     </form>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <footer><span>pelo<span class="dot">.</span></span><span>Relationships first. Administration under control.</span></footer>
+  <footer><span>pelo<span class="dot">.</span></span><span>The heart of your work.</span></footer>
   <script src="app.js"></script>
+  <script>
+    document.querySelectorAll("[data-view-jump]").forEach(button => button.addEventListener("click", () => {
+      const target = button.dataset.viewJump;
+      document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === "view-" + target));
+      document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.view === target));
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }));
+  </script>
 </body>
 </html>
