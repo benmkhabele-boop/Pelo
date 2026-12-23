@@ -1,11 +1,11 @@
 {
-  "name": "Pelo \u2014 Executive Assistant",
+  "name": "Pelo — The Heart of Your Work",
   "short_name": "Pelo",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f6f2",
-  "theme_color": "#14231f",
-  "description": "Your personal executive assistant.",
+  "background_color": "#f4f3ed",
+  "theme_color": "#102f28",
+  "description": "The heart of your work. Your personal AI executive assistant.",
   "icons": [
     {
       "src": "icon.svg",
