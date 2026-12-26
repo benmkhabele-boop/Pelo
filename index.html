@@ -84,11 +84,12 @@
 
     <section id="view-chat" class="view">
       <div class="section-heading"><div><p class="eyebrow">YOUR WORKING CONVERSATION</p><h2>Talk to Pelo</h2></div><span class="pill">AI chat connection</span></div>
-      <p class="section-intro">Use this space to brief Pelo. Messages are saved on this device, and chat replies are processed securely through Pelo’s server.</p>
+      <p class="section-intro">Use this space to brief Pelo. Messages are saved on this device. When you send a message, recent chat history is sent through Pelo’s server to its AI provider. Do not send confidential information in this prototype.</p>
       <article class="panel chat-panel">
         <div id="chatMessages" class="chat-messages" aria-live="polite">
           <div class="chat-note"><strong>Pelo</strong><p>Heita, Ben. Your chat space is ready. I’m here. Tell me what you need to think through, organise or get moving.</p></div>
         </div>
+        <p id="chatStatus" class="micro" role="status" aria-live="polite">Send a message to test the AI connection.</p>
         <form id="chatForm" class="chat-compose">
           <label class="sr-only" for="chatInput">Message Pelo</label>
           <textarea id="chatInput" class="field chat-input" rows="2" placeholder="Brief Pelo about something you need to move…" required></textarea>
