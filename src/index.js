@@ -11,7 +11,8 @@ function apiJson(body, status = 200, headers = {}) {
 // text may contain sensitive information and must never go to the UI or logs.
 function classifyProviderError(status, error) {
   const code = error?.code;
-  if (status === 429 && ["insufficient_quota", "billing_hard_limit_reached", "billing_not_active"].includes(code)) {
+  const type = error?.type;
+  if (status === 429 && (["insufficient_quota", "credit_balance_exhausted", "billing_hard_limit_reached", "billing_not_active"].includes(code) || type === "insufficient_quota")) {
     return ["API_BILLING", "The OpenAI API project has no available quota or billing credit. Check its API billing settings; ChatGPT Plus is separate."];
   }
   if (status === 401) return ["API_KEY_REJECTED", "OpenAI rejected the API key. Check or replace the secret in the active Worker environment."];
