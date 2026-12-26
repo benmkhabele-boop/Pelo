@@ -37,6 +37,8 @@ $("#chatForm")?.addEventListener("submit",async e=>{
  e.preventDefault();
  const input=$("#chatInput"),value=input.value.trim();
  if(!value)return;
+ const status=$("#chatStatus");
+ if(status)status.textContent="Connecting to the AI provider…";
  data.chatMessages=data.chatMessages||[];
  data.chatMessages.push({id:id(),role:"user",text:value,createdAt:new Date().toISOString()});
  save();input.value="";
@@ -45,12 +47,17 @@ $("#chatForm")?.addEventListener("submit",async e=>{
  try{
   const history=data.chatMessages.slice(-12).map(m=>({role:m.role==="assistant"?"assistant":"user",content:m.text}));
   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
-  const result=await response.json();
-  if(!response.ok)throw new Error(result.error||"Pelo couldn't reply. Please try again.");
+  let result;
+  try{result=await response.json()}catch{throw new Error("Pelo did not receive an API response. Refresh the app or check the Worker deployment.")}
+  if(!response.ok)throw new Error((result.error||"Pelo couldn't reply. Please try again.")+(result.code?" ("+result.code+")":""));
+  if(typeof result.reply!=="string"||!result.reply.trim())throw new Error("Pelo received an empty reply. Please try again.");
   data.chatMessages.push({id:id(),role:"assistant",text:result.reply,createdAt:new Date().toISOString()});
   save();
+  if(status)status.textContent="AI reply received successfully.";
  }catch(error){
-  toast(error.message||"Pelo couldn't connect. Please try again.");
+  const message=error.message||"Pelo couldn't connect. Please try again.";
+  if(status)status.textContent=message;
+  toast(message);
  }finally{
   if(sendButton){sendButton.disabled=false;sendButton.textContent="Send message";}
  }
