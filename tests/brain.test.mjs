@@ -31,16 +31,18 @@ test("malformed and empty inputs do not call OpenAI",async()=>{
 });
 test("provider error classifications do not leak raw provider error text",async()=>{
   try{
-    for(const [status,providerCode,expected] of [
+    for(const [status,providerCode,expected,providerType] of [
       [401,"invalid_api_key","API_KEY_REJECTED"],
       [429,"insufficient_quota","API_BILLING"],
+      [429,"credit_balance_exhausted","API_BILLING","insufficient_quota"],
+      [429,"unrecognised_quota_code","API_BILLING","insufficient_quota"],
       [429,"rate_limit_exceeded","RATE_LIMIT"],
       [403,"forbidden","MODEL_ACCESS"],
       [404,"model_not_found","MODEL_ACCESS"],
       [400,"invalid_request_error","INVALID_PROVIDER_REQUEST"],
       [503,"server_error","PROVIDER_UNAVAILABLE"]
     ]){
-      globalThis.fetch=async()=>Response.json({error:{code:providerCode,message:"PRIVATE_PROVIDER_DETAIL"}},{status});
+      globalThis.fetch=async()=>Response.json({error:{code:providerCode,type:providerType,message:"PRIVATE_PROVIDER_DETAIL"}},{status});
       const res=await worker.fetch(request(),env);
       const json=await res.json();
       assert.equal(res.status,502);
