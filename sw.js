@@ -1,4 +1,4 @@
-const CACHE="pelo-static-v3";
+const CACHE="pelo-static-v4";
 const ASSETS=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
@@ -18,7 +18,7 @@ self.addEventListener("activate",event=>{
 });
 
 self.addEventListener("fetch",event=>{
-  if(event.request.method!=="GET")return;
+  if(event.request.method!=="GET" || new URL(event.request.url).pathname.startsWith("/api/"))return;
   event.respondWith(
     caches.open(CACHE).then(async cache=>{
       const cached=await cache.match(event.request);
